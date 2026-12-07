@@ -144,7 +144,7 @@ token 不一定是一個中文字。逐 byte 切詞時，一個常見中文字�
 | 權重共享（weight tying） | 想少存一張表：輸出層直接用字的 embedding 表當權重。Looped 讓同一個區塊在各輪共用一組參數，是另一種讓同一份參數用在不止一處的做法 | [14.6](chapters/14.md#14.6)、[14.11](chapters/14.md#14.11) |
 | 終止深度（exit depth）、逐輪監督（deep supervision） | 讀出答案的那一輪叫終止深度；一次展開到最大輪數，在多個中間狀態各算代價、再加權成一個總代價，叫逐輪監督 | [14.13](chapters/14.md#14.13)、[14.14](chapters/14.md#14.14) |
 | 讀提示階段（prefill）、逐步生成階段（decode） | 找出等待花在哪裡：一開始處理整段提示叫讀提示階段，之後每次只處理剛加入的 token 叫逐步生成階段。這裡的 decode 不是 1.1 把 ID 轉回文字的解碼 | [16.2](chapters/16.md#16.2) |
-| KV cache（快取） | 保存每層已算好的 K、V；生成下一個 token 時只替新位置做新的計算，但仍要讀前面所有已存的 K、V | [16.2](chapters/16.md#16.2)、[16.3](chapters/16.md#16.3) |
+| KV cache（快取） | 保存注意力層逐位置已算好的 K、V，讓後續生成能沿用。完整因果注意力允許目前位置和所有前文參與，某些稀疏注意力會用索引挑選位置。能否少讀資料還取決於實作 | [16.2](chapters/16.md#16.2)、[16.3](chapters/16.md#16.3)、[16.4](chapters/16.md#16.4) |
 | 共享材料記憶體（shared memory） | 先只編碼材料得到M，各問題／候選分支唯讀同一份M；它是本課C-v2的共用表示，不必是decoder的prefix KV | [16.15](chapters/16.md#16.15)、[19.23](chapters/19.md#19.23) |
 | 循環狀態（recurrent state）、混合模型（hybrid） | 某些層把讀過的資訊累積成可變狀態；Kev-4B混合這類DeltaNet層與完整attention，問題分支須一起隔離KV、卷積和循環狀態 | [16.15](chapters/16.md#16.15)、[20.14](chapters/20.md#20.14) |
 | lookahead、首段等待（Time to First Audio，TTFA） | lookahead是決定目前輸出前還要等的未來上下文；首段等待記從請求到第一段實際可播放聲音的時間，和整段完成不同 | [16.16](chapters/16.md#16.16)、[20.16](chapters/20.md#20.16) |
